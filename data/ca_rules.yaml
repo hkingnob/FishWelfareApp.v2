@@ -1,0 +1,208 @@
+meta:
+  source_title: "Water Quality Corrective Actions"
+  version: "v1.2"
+  source_file_hint: "9Water Quality Corrective Actions V1.2 - Google Docs.pdf"
+  parameter_scope: "pH, DO, and Ammonia"
+  species_scope: "Grow-out Indian Major Carps (IMCs)"
+  last_updated_by: "FWI team"
+  notes: "Verbatim content required; formatting can be normalized."
+
+units:
+  ph: "pH units"
+  do: "mg/L"
+  ammonia: "mg/L"
+
+validation:
+  ph:
+    min: 0.0
+    max: 14.0
+  do:
+    min: 0.0
+    max: 20.0
+  ammonia:
+    min: 0.0
+    max: 5.0
+
+rules:
+  ph:
+    # pH bands for grow-out IMCs (update here if CA v1.2 is revised)
+    bands:
+      - label: "LOW pH"
+        min: null
+        min_inclusive: true
+        max: 6.5
+        max_inclusive: false
+        action: |
+          Step 1 — Reduce feeding:
+          • If pH < 6.0: reduce feed by 50% for 24–48 hours.
+          • If pH 6.0–7.0: reduce feed by 25% for 24–48 hours.
+          • If still low after this, repeat Step 1 for one more day.
+
+          Step 2 — Apply agricultural lime:
+          • Measure alkalinity and hardness; calculate lime dosage accordingly.
+          • If pH is very low (<6, e.g., after heavy rain), use burnt lime at 40 kg/acre.
+            – Only recommend burnt lime when pH is very low because it can raise pH quickly.
+
+          Step 3 — Aeration:
+          • If turbidity is within acceptable range: run all aerators between 3–6 AM.
+          • If turbidity is high (<20 cm): run all aerators 9 PM–4 AM and 2–5 PM.
+
+          Monitoring:
+          • Re-test pH in morning and afternoon; resume normal feeding once pH returns to range.
+
+      - label: "NORMAL pH"
+        min: 6.5
+        min_inclusive: true
+        max: 8.5
+        max_inclusive: true
+        action: |
+          • No corrective action required.
+          • Continue monitoring pH twice daily (morning and afternoon).
+          • Maintain normal pond management practices and record readings.
+
+      - label: "HIGH pH"
+        min: 8.5
+        min_inclusive: false
+        max: null
+        max_inclusive: true
+        action: |
+          Step 1 — Immediate correction:
+          • Add 10 kg/acre of sugar or jaggery.
+          • Ensure aerators are running. If already running both morning (3–6 AM) and afternoon (2–5 PM) but pH is still high, add organic matter (banana stem, cornstarch) at 7 kg/acre daily until pH improves.
+          • If aerators are off, instruct farmer to turn them on at those times.
+
+          Step 2 — If pH still high at follow-up:
+          • Measure turbidity, hardness, and alkalinity.
+          • If Hardness >150 ppm and Alkalinity <50 ppm: broadcast agricultural lime (CaCO₃) per dosage formula; run aerators to aid distribution.
+          • If Hardness <50 ppm and Alkalinity >500 ppm: physically remove algae blooms/scum; as a last resort, apply alum (10 kg/acre). Monitor closely, as alum can harm plankton and DO balance.
+
+          Step 3 — Large diurnal pH swings (≥2 units difference morning vs evening):
+          • Indicates low buffering capacity (low alkalinity) or high phytoplankton.
+          • Balance hardness and alkalinity with gypsum and lime, based on measured values.
+
+  do:
+    # Dissolved Oxygen bands (Morning/Evening)
+    bands:
+      - label: "LOW DO (morning)"
+        when: "morning"
+        max: 3.0
+        max_inclusive: true
+        action: |
+          Step 1 — Immediate aeration:
+          • Turn on all aerators from dusk until dawn.
+          • If paddlewheels or blowers are available, run continuously overnight.
+
+          Step 2 — Reduce feeding:
+          • Cut feed by 50% until DO recovers above 3 mg/L.
+
+          Step 3 — Check organic load:
+          • Remove excess organic matter or sludge from pond bottom if possible.
+          • Avoid overstocking and overfeeding.
+
+          Monitoring:
+          • Measure DO again early next morning; continue aeration until DO >3 mg/L.
+
+      - label: "MARGINAL DO (morning)"
+        when: "morning"
+        min: 3.0
+        min_inclusive: false
+        max: 5.0
+        max_inclusive: true
+        action: |
+          Step 1 — Aeration:
+          • Run aerators from early evening to early morning (e.g., 6 PM to 6 AM).
+          • Increase aerator speed if possible.
+
+          Step 2 — Feeding adjustment:
+          • Reduce feed by 25% until DO stabilizes above 5 mg/L.
+
+          Step 3 — Monitor organic matter:
+          • Remove any visible sludge or dead organic material.
+          • Check for signs of excess plankton or algae.
+
+          Monitoring:
+          • Continue twice-daily DO monitoring; maintain aeration during night.
+
+      - label: "NORMAL DO (morning)"
+        when: "morning"
+        min: 5.0
+        min_inclusive: false
+        max: null
+        max_inclusive: true
+        action: |
+          • No corrective action needed.
+          • Maintain regular feeding and pond management.
+          • Monitor DO twice daily to detect any future declines.
+
+      - label: "LOW DO (evening)"
+        when: "evening"
+        max: 6.0
+        max_inclusive: false
+        action: |
+          Step 1 — Increase aeration:
+          • Run aerators continuously through the night.
+          • If possible, add supplemental aeration devices.
+
+          Step 2 — Feeding management:
+          • Reduce feed by 25–50% depending on severity.
+
+          Step 3 — Organic matter control:
+          • Remove excess organic debris from pond.
+          • Avoid fertilization until DO improves.
+
+          Monitoring:
+          • Measure DO early next morning; continue aeration until DO >6 mg/L.
+
+      - label: "HIGH DO (evening)"
+        when: "evening"
+        min: 10.0
+        min_inclusive: true
+        max: null
+        max_inclusive: true
+        action: |
+          Step 1 — Shade pond surface:
+          • Use floating plants or shade cloth to reduce sunlight and limit algal photosynthesis.
+
+          Step 2 — Aeration adjustment:
+          • Reduce aerator speed during peak daylight hours to avoid excessive oxygen supersaturation.
+
+          Step 3 — Algal bloom control:
+          • Apply barley straw or other natural algicides if available.
+          • Avoid chemical algaecides unless absolutely necessary.
+
+          Monitoring:
+          • Monitor DO and pH closely; prevent large diurnal swings by balancing nutrient input and aeration.
+
+  ammonia:
+    note: "Lower is better. Optimal <0.15 mg/L; Required <0.5 mg/L."
+    bands:
+      - label: "AMMONIA: WITHIN REQUIRED RANGE (<0.5 mg/L)"
+        max: 0.5
+        max_inclusive: true
+        action: |
+          • No corrective action required if ammonia is within the required range (<0.5 mg/L).
+          • Continue regular monitoring of ammonia levels along with other water quality parameters.
+          • Maintain routine pond management and record readings.
+
+      - label: "AMMONIA: HIGH (>0.5 mg/L)"
+        min: 0.5
+        min_inclusive: false
+        action: |
+          Corrective actions for Ammonia — Corrective action if high (the lower, the better)
+
+          Step 1.
+          Depending on availability, existing probiotic routines, and gravity of the situation, farmers should
+          • Add ammonia probiotics to help convert ammonia into less toxic forms like nitrite (NO2-) and nitrate (NO3-).
+            ○ Use Yukka-based products (1kg / acre) along with soil probiotics – preferred because it is natural.
+            ○ Use water probiotic products, like Super PS (2–3 liters / acre).
+          • Use Zeolite (10–15 kg / acre) or Gasonex per the dosage instructions on the bag.
+
+          Step 2.
+          • If aeration is available, ask the farmer to turn it on:
+            ○ If turbidity is within the acceptable range: Turn on all available aerators between 3:00 AM and 6:00 AM.
+            ○ If turbidity is high (<20 cm): Turn on all available aerators during the night between 9:00 PM and 4:00 AM AND in the afternoon between 2:00 PM and 5:00 PM.
+          • If water is available, apply water exchange to replace 20% water based on pond size as quickly as possible:
+            ○ 3 acre and less: exchange 1 ft of water.
+            ○ 4 acres and more: exchange 0.5 ft of water.
+          • If the farmer has already exchanged the water, then increase the exchange rate by 50%.
+          • Physically remove surface algae blooms/scum (e.g., with nets or buckets with holes).
